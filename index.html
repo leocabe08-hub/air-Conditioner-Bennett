@@ -1079,7 +1079,7 @@
 
 /* ===== REVIEWS PREVIEW ===== */
 .rv-preview{
-  padding: 12px 12px calc(100px + env(safe-area-inset-bottom));
+  padding: 9px 8px calc(100px + env(safe-area-inset-bottom));
   border-top: 1px solid #f0f0f0;
   background: #fff;
 }
@@ -1093,7 +1093,7 @@
 }
 
 .rv-preview-title{
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #111;
 }
@@ -1101,7 +1101,7 @@
 .rv-preview-meta{
   display:flex;
   align-items:center;
-  gap: 8px;
+  gap: 4px;
   color:#333;
   font-size: 14px;
   white-space: nowrap;
@@ -1145,7 +1145,7 @@
 .rv-mini-likecount{ color:#666; font-weight: 600; }
 
 .rv-snippet{
-  font-size: 14px;
+  font-size: 13px;
   color:#444;
   line-height: 1.4;
   margin-bottom: 8px;
@@ -1179,7 +1179,13 @@
   z-index: 2300;
 }
 
-.rv-page.is-open{ display:block; }
+.rv-page[open]{ display:block; }
+.rv-page{ width:100%; height:100%; max-width:none; max-height:none; border:0; padding:0 12px 24px; overflow:auto; overscroll-behavior:contain; }
+.rv-topbar{ position:sticky; top:0; background:white; z-index:1; }
+.rv-readmore,.rv-viewall{ background:none; border:0; padding:0; cursor:pointer; font-family:inherit; }
+.credit-banner{ display:block; width:100%; max-width:600px; height:auto; margin:14px auto 28px; }
+.rv-preview-head{ flex-wrap:wrap; margin-bottom:6px; }
+.rv-card{ padding:10px; }
 
 .rv-topbar{
   height: 56px;
@@ -1637,7 +1643,7 @@
   <div class="wrap">
     <section class="hero" aria-label="Product hero">
       <div class="hero__imgbox">
-        <img id="productImage" class="hero__img" src="bennett-1.jpg" alt="Bennett Read 12000BTU Air Conditioner - front view" />
+        <img id="productImage" class="hero__img" src="bennett-promo.jpg" alt="Bennett Read 12000BTU Air Conditioner - front view" />
 
         <div class="badge-off">
           12,000 BTU<br>COOLING
@@ -1695,7 +1701,7 @@
     <div class="price-left">
       <div class="main-price">
         <span class="currency">R</span>
-        <span class="price" id="productPrice">397</span>
+        <span class="price" id="productPrice">399</span>
       </div>
 
       <div class="est-delivery">
@@ -1988,14 +1994,31 @@
 <!-- REVIEWS PREVIEW (na página do produto) -->
 <section id="reviews" class="rv-preview" aria-label="Reviews preview">
   <div class="rv-preview-head">
-    <div class="rv-preview-title">Reviews</div>
+    <div class="rv-preview-title">Bennett Read Reviews</div>
 
     <div class="rv-preview-meta">
       <span class="rv-star">★</span>
-      <span class="rv-score">3.6 / 5</span>
+      <span class="rv-score">3.6</span>
       <span class="rv-count">12 ratings</span>
     </div>
   </div>
+  <article class="rv-card">
+    <div class="rv-card-top">
+      <div class="rv-name-date">Corne - 04 Nov 2026</div>
+      <div class="rv-mini-right"><span class="rv-mini-star">★</span> 1 <span class="rv-mini-likecount">( 👍 31 )</span></div>
+    </div>
+    <div class="rv-snippet">This is a glorified fan! Apart from the exhaust pipe being the ugliest thing in my entire house, it's installation occurred with much difficulty and effort...</div>
+    <button class="rv-readmore" id="rvOpenFromReadMore" type="button">Read More</button>
+  </article>
+  <div class="rv-viewall-row"><button class="rv-viewall" id="rvOpenFromViewAll" type="button">View All</button></div>
+  <img class="credit-banner" src="takealot-credit.png" alt="Takealot.credit – Shop now, pay later. Plus, get 1% of your purchase back." loading="lazy">
+</section>
+<dialog id="rvPage" class="rv-page" aria-labelledby="rvTitle">
+  <div class="rv-topbar">
+    <button type="button" id="rvClose" class="rv-back" aria-label="Back">←</button>
+    <div class="rv-top-title" id="rvTitle">Reviews</div>
+  </div>
+  <div class="rv-summary">★ 3.6 / 5 · 12 ratings</div>
   <div class="rv-bars">
     <div class="rv-bar-row">
       <span class="rv-bar-left">5 <span class="rv-bar-star">★</span></span>
@@ -2053,7 +2076,7 @@
     <div class="rv-item-text">This aircon makes a room nice and cool. The hot air exhaust is a bit flimsy, and I had to modify it to my needs.</div>
     <div class="rv-helpful">Helpful (2)</div>
   </article>
-</section>
+</dialog>
 
   <!-- Barra fixa inferior -->
   <footer class="bottom-bar" aria-label="Bottom action bar">
@@ -2087,14 +2110,14 @@
   <!-- Modal fullscreen -->
   <div class="modal" id="modal">
     <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-    <img id="modalImg" src="bennett-1.jpg" alt="Expanded Bennett Read 12000BTU Air Conditioner">
+    <img id="modalImg" src="bennett-promo.jpg" alt="Expanded Bennett Read 12000BTU Air Conditioner">
   </div>
 
   <script>
 
     // ===== Carousel (dots + swipe) =====
 const images = [
-  { src: "bennett-1.jpg", alt: "Bennett Read 12000BTU Air Conditioner - front view" },
+  { src: "bennett-promo.jpg", alt: "Bennett Read 12000BTU Air Conditioner - front view" },
   { src: "bennett-2.jpg", alt: "Bennett Read 12000BTU Air Conditioner - angled view" },
   { src: "bennett-3.jpg", alt: "Bennett Read 12000BTU Air Conditioner - rear view" },
   { src: "bennett-4.jpg", alt: "Bennett Read 12000BTU Air Conditioner - control panel" },
@@ -2254,23 +2277,18 @@ const rvOpenFromViewAll = document.getElementById("rvOpenFromViewAll");
 const rvOpenFromReadMore = document.getElementById("rvOpenFromReadMore");
 
 function openReviews(){
-  rvPage.classList.add("is-open");
-  rvPage.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  rvPage.showModal();
+  rvPage.scrollTop = 0;
 }
 function closeReviews(){
-  rvPage.classList.remove("is-open");
-  rvPage.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
+  rvPage.close();
 }
 
 if(rvOpenFromViewAll) rvOpenFromViewAll.addEventListener("click", (e)=>{ e.preventDefault(); openReviews(); });
 if(rvOpenFromReadMore) rvOpenFromReadMore.addEventListener("click", (e)=>{ e.preventDefault(); openReviews(); });
 if(rvClose) rvClose.addEventListener("click", closeReviews);
 
-document.addEventListener("keydown", (e) => {
-  if(e.key === "Escape" && rvPage && rvPage.classList.contains("is-open")) closeReviews();
-});
+
 
 
 // default selecionado (igual ao print)

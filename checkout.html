@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  
-   <script
-    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
-    data-utmify-prevent-xcod-sck
-    data-utmify-prevent-subids
-    async
-    defer
-  ></script>
-  <!-- END UTMIFY -->
   <script>
-  window.pixelId = "6b14cd69f792265d30082f6a";
-  var a = document.createElement("script");
-  a.setAttribute("async", "");
-  a.setAttribute("defer", "");
-  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
-  document.head.appendChild(a);
-</script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)
+    }(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1135023202767453');
+    fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout');
+  </script>
+  
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" async defer></script>
+  <script>
+    window.pixelId = "6b1a0356f14ed75389b1aacc";
+    var a = document.createElement("script");
+    a.setAttribute("async", ""); a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout - Bennett Read 12000BTU Air Conditioner</title>
@@ -354,13 +360,13 @@ body{
 <h2 id="deliveryDetailsTitle">Delivery Details</h2>
 
 <div class="product-summary">
-  <img id="summaryImg" src="bennett-1.jpg" alt="Bennett Read 12000BTU Air Conditioner">
+  <img id="summaryImg" src="bennett-promo.jpg" alt="Bennett Read 12000BTU Air Conditioner">
   <div class="product-summary__info">
     <div class="product-summary__name">Bennett Read 12000BTU Air Conditioner</div>
     <div class="product-summary__meta">
       <span>4-in-1 • Up to 22 m²</span>
     </div>
-    <div class="product-summary__meta">PLID100988764 · R397</div>
+    <div class="product-summary__meta">PLID100988764 · R399</div>
   </div>
 </div>
 
@@ -425,10 +431,10 @@ body{
 <section class="review-items" aria-labelledby="reviewItemsTitle">
 <h3 class="review-items__heading" id="reviewItemsTitle">Items for Delivery</h3>
 <div class="product-summary">
-  <img id="reviewProductImg" src="bennett-1.jpg" alt="Bennett Read 12000BTU Air Conditioner">
+  <img id="reviewProductImg" src="bennett-promo.jpg" alt="Bennett Read 12000BTU Air Conditioner">
   <div id="orProductName" class="product-summary__info">
     <div class="product-summary__name">Bennett Read 12000BTU Air Conditioner</div>
-    <div class="product-summary__meta">PLID100988764 · R397</div>
+    <div class="product-summary__meta">PLID100988764 · R399</div>
   </div>
 </div>
 
@@ -440,6 +446,7 @@ body{
     <button id="increaseQuantity" type="button" aria-label="Increase quantity">+</button>
   </div>
 </div>
+<p id="bogoNote" style="margin:8px 0 0;font-size:13px;font-weight:700;color:#178a3b" aria-live="polite">Buy 1, get 2: you receive 2 units.</p>
 
 <h3 class="extras-title">Optional extras</h3>
 <p class="payment-options__intro">Choose either or both. Each extra is added once per order.</p>
@@ -472,7 +479,7 @@ body{
 
 <div class="order-total" aria-live="polite">
   <span>Order total</span>
-  <span id="orderTotal">R397.00</span>
+  <span id="orderTotal">R399.00</span>
 </div>
 </section>
 
@@ -485,7 +492,7 @@ body{
     <span class="payment-option__content">
       <span class="payment-option__top">
         <span>Full payment</span>
-        <span class="payment-option__price" id="fullPrice">R397.00</span>
+        <span class="payment-option__price" id="fullPrice">R399.00</span>
       </span>
       <span class="payment-option__description">Pay the total amount now.</span>
     </span>
@@ -496,22 +503,22 @@ body{
     <span class="payment-option__content">
       <span class="payment-option__top">
         <span>Partial payment (35% deposit)</span>
-        <span class="payment-option__price" id="depositPrice">R138.95</span>
+        <span class="payment-option__price" id="depositPrice">R139.65</span>
       </span>
       <span class="payment-option__description">Pay a 35% deposit now and the remaining amount upon delivery.</span>
       <span class="payment-balance">
         <span>Balance on delivery</span>
-        <span id="deliveryBalance">R258.05</span>
+        <span id="deliveryBalance">R259.35</span>
       </span>
     </span>
   </label>
 
-  <p class="payment-note" id="paymentNote">You will pay R397.00 securely online.</p>
+  <p class="payment-note" id="paymentNote">You will pay R399.00 securely online.</p>
 </section>
 
 <div class="payment-action">
 <button class="complete-btn" id="completePurchase" data-universepay="45a1f82b-0f9a-4555-94fa-37940549c75b" data-email="" data-amount="" type="button">
-  Pay Full Amount — R397.00
+  Pay Full Amount — R399.00
 </button>
 <p id="paymentError" role="alert"></p>
 </div>
@@ -539,8 +546,8 @@ body{
 const reviewProductImg = document.getElementById("reviewProductImg");
 const summaryImg       = document.getElementById("summaryImg");
 
-if(reviewProductImg) reviewProductImg.src = "bennett-1.jpg";
-if(summaryImg) summaryImg.src = "bennett-1.jpg";
+if(reviewProductImg) reviewProductImg.src = "bennett-promo.jpg";
+if(summaryImg) summaryImg.src = "bennett-promo.jpg";
 
 // Province
 provinceInput.onclick = ()=> provinceModal.classList.add("is-open");
@@ -609,7 +616,7 @@ deliveryForm.addEventListener("submit", event => {
   },3000);
 });
 
-const UNIT_PRICE_CENTS = 39700;
+const UNIT_PRICE_CENTS = 39900;
 const WARRANTY_PRICE_CENTS = 9900;
 const orderQuantity = document.getElementById("orderQuantity");
 const decreaseQuantity = document.getElementById("decreaseQuantity");
@@ -643,6 +650,8 @@ function updatePayment(){
 
   const quantity = orderQuantity.valueAsNumber;
   decreaseQuantity.disabled = !(quantity > 1);
+  const bogoNote = document.getElementById("bogoNote");
+  if(quantity >= 1) bogoNote.textContent = `Buy ${quantity}, get ${quantity * 2}: you receive ${quantity * 2} units.`;
   const warranty = extendedWarranty.checked ? WARRANTY_PRICE_CENTS : 0;
   let total = quantity * UNIT_PRICE_CENTS + warranty;
   for(const input of extras){
